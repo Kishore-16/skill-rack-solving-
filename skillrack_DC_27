@@ -1,0 +1,48 @@
+/*
+DAILY CHALLENGE
+ProgramID-8208
+Skill Rack
+Count of Sum - First and Last
+The program must accept N integers as the input. The program must print the count of integers which are equal to the sum of the first integer and the last integer.
+Boundary Condition(s):
+1 <= N <= 100
+1 <= Each integer value <= 10^8
+Input Format:
+The first line contains the value of N.
+The second line contains N integers separated by space(s).
+Output Format:
+The first line contains the count of integers which are equal to the sum of the first integer and the last integer.
+Example Input/Output 1:
+Input:
+7 47 6 10 5 62
+Output:
+2
+Explanation:
+The sum of the first integer and the last integer is 6 (4 + 2).
+So 6 occurs two times.
+Hence the output is 2
+Example Input/Output 2:
+Input:
+5
+54685
+Output: 0
+Max Execution Time Limit: 4000 millisecs
+*/
+
+import java.util.*;
+public class Hello {
+
+    public static void main(String[] args) {
+		//Your Code Here
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    Map<Integer,Integer> m = new HashMap<>();
+    int[] arr = new int[n];
+    for(int i =0 ; i<n;i++){
+        int a =sc.nextInt();
+        arr[i]=a;
+        m.put(a,m.getOrDefault(a,0)+1);
+    }
+    System.out.print(m.getOrDefault((arr[0]+arr[arr.length-1]),0));
+	}
+}
